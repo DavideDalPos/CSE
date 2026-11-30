@@ -27,8 +27,15 @@
     <div class="mt-4 grid lg:grid-cols-12 gap-10">
       <!-- Main column -->
       <article class="lg:col-span-8 min-w-0">
+        <p class="text-xs uppercase tracking-[0.14em] font-semibold text-senary flex flex-wrap items-center gap-x-2 gap-y-1">
+          <i class="normal-case tracking-normal text-sm">Insecta Mundi</i>
+          <template v-if="publication.issue"><span class="opacity-40">·</span><span>No. {{ publication.issue }}</span></template>
+          <template v-if="publication.date"><span class="opacity-40">·</span><span>Published {{ longDate(publication.date) }}</span></template>
+          <span class="opacity-40">·</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-quaternary/20 px-2 py-0.5 text-[0.65rem] text-ink">Open access</span>
+        </p>
         <h1
-          class="font-serif font-bold text-3xl sm:text-4xl leading-tight text-ink"
+          class="mt-2 font-serif font-bold text-3xl sm:text-4xl leading-tight text-ink"
           v-html="publication.title"
         />
 
@@ -47,41 +54,69 @@
           </NuxtLink>
         </div>
 
-        <!-- Authors -->
-        <ul
-          v-if="publication.authors"
-          class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-4"
+        <!-- Authors: one line of names, numbered affiliations below (journal style) -->
+        <div
+          v-if="authorList.length"
+          class="mt-6"
         >
-          <li
-            v-for="({ first_name, last_name, suffix, affiliation, orcid }, i) in publication.authors"
-            :key="i"
+          <p class="text-lg leading-relaxed text-ink">
+            <template
+              v-for="(au, i) in authorList"
+              :key="i"
+            >
+              <span class="whitespace-nowrap"
+                ><NuxtLink
+                  :to="{ path: '/insecta_mundi', query: { search: au.name } }"
+                  class="font-semibold hover:text-senary hover:underline"
+                  :title="`All Insecta Mundi papers by ${au.name}`"
+                  >{{ au.name }}</NuxtLink
+                ><sup
+                  v-if="au.aff && affiliations.length > 1"
+                  class="ml-0.5 text-senary font-semibold"
+                  >{{ au.aff }}</sup
+                ><a
+                  v-if="au.orcid"
+                  :href="au.orcid"
+                  target="_blank"
+                  rel="noopener"
+                  class="ml-1 inline-block align-[-2px]"
+                  :title="`ORCID of ${au.name}: ${au.orcid.replace(/^https?:\/\/orcid.org\//, '')}`"
+                  ><img
+                    src="/images/orcid.svg"
+                    :alt="`ORCID of ${au.name}`"
+                    class="w-4 h-4"
+                    loading="lazy" /></a
+              ></span
+              ><span v-if="i < authorList.length - 2">, </span
+              ><span v-else-if="i === authorList.length - 2"> and </span>
+            </template>
+          </p>
+          <ol
+            v-if="affiliations.length"
+            class="mt-3 space-y-1 text-sm text-ink-soft leading-snug"
           >
-            <p class="font-semibold text-ink">
-              {{ first_name }} {{ last_name }}<span v-if="suffix">, {{ suffix }}</span>
-            </p>
-            <p
-              v-if="affiliation"
-              class="text-sm text-ink-soft leading-snug"
+            <li
+              v-for="(aff, i) in affiliations"
+              :key="i"
+              class="flex gap-2"
             >
-              {{ affiliation }}
-            </p>
-            <a
-              v-if="orcid"
-              :href="orcid"
-              class="mt-1 text-xs text-ink-soft hover:text-senary inline-flex items-center gap-1"
-              target="_blank"
-              rel="noopener"
-            >
-              <img
-                src="/images/orcid.svg"
-                alt="ORCID"
-                class="w-3.5 h-3.5"
-                loading="lazy"
-              />
-              {{ orcid.replace(/^https?:\/\/orcid.org\//, '') }}
-            </a>
-          </li>
-        </ul>
+              <sup
+                v-if="affiliations.length > 1"
+                class="mt-2 text-senary font-semibold"
+                >{{ i + 1 }}</sup
+              >
+              <span :class="{ 'line-clamp-1': !fullAddresses && aff.length > 90 }">{{ aff }}</span>
+            </li>
+          </ol>
+          <button
+            v-if="affiliations.some((a) => a.length > 90)"
+            type="button"
+            class="mt-1 text-xs font-semibold text-senary hover:underline"
+            @click="fullAddresses = !fullAddresses"
+          >
+            {{ fullAddresses ? 'Shorter addresses' : 'Show full addresses' }}
+          </button>
+        </div>
 
         <!-- Identifiers -->
         <dl class="mt-6 grid gap-2 text-sm">
@@ -115,20 +150,6 @@
               >
             </dd>
           </div>
-          <div
-            v-if="publication?.keywords?.length"
-            class="flex flex-wrap gap-2"
-          >
-            <dt class="font-semibold text-ink w-24">Keywords</dt>
-            <dd class="flex-1 text-ink-soft">
-              <template
-                v-for="(keyword, index) in publication.keywords"
-                :key="index"
-              >
-                <span v-html="keyword" /><span v-if="index < publication.keywords.length - 1">, </span>
-              </template>
-            </dd>
-          </div>
         </dl>
 
         <div
@@ -147,6 +168,21 @@
             <h2>Abstract</h2>
             <p v-html="publication.abstract" />
           </template>
+
+          <div
+            v-if="publication?.keywords?.length"
+            class="not-prose mt-4 flex flex-wrap items-center gap-1.5"
+          >
+            <span class="mr-1 text-xs uppercase tracking-wider font-semibold text-ink-soft">Keywords</span>
+            <NuxtLink
+              v-for="(keyword, index) in publication.keywords"
+              :key="index"
+              :to="{ path: '/insecta_mundi', query: { search: plain(keyword) } }"
+              class="text-xs px-2.5 py-1 rounded-full border border-rule bg-white text-ink hover:border-quaternary hover:text-senary"
+              :title="`Articles with the keyword ${plain(keyword)}`"
+              ><span v-html="keyword"
+            /></NuxtLink>
+          </div>
 
           <template v-if="publication.resumen">
             <h2>Resumen</h2>
@@ -201,6 +237,38 @@
           </template>
         </div>
 
+        <section
+          v-if="related?.length"
+          class="mt-12 border-t border-rule pt-6"
+        >
+          <h2 class="font-serif text-xl font-semibold text-ink">
+            More on {{ relatedTopic }} in <i>Insecta Mundi</i>
+          </h2>
+          <ul class="mt-4 grid sm:grid-cols-2 gap-4">
+            <li
+              v-for="r in related"
+              :key="r._path"
+            >
+              <NuxtLink
+                :to="r._path"
+                class="block h-full rounded-xl border border-rule bg-paper p-4 hover:border-quaternary"
+              >
+                <p class="text-xs text-ink-soft">No. {{ r.issue }} · {{ String(r.date || '').slice(0, 4) }}</p>
+                <p
+                  class="mt-1 font-semibold text-ink leading-snug line-clamp-3"
+                  v-html="r.title"
+                />
+                <p class="mt-1 text-sm text-ink-soft line-clamp-1">{{ shortAuthors(r.authors) }}</p>
+              </NuxtLink>
+            </li>
+          </ul>
+          <NuxtLink
+            :to="{ path: '/insecta_mundi', query: { search: relatedTopic } }"
+            class="mt-3 inline-block text-sm font-semibold text-senary hover:underline"
+            >All articles on {{ relatedTopic }} →</NuxtLink
+          >
+        </section>
+
         <button
           type="button"
           class="mt-10 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-senary"
@@ -238,6 +306,27 @@
               </svg>
               Full-text PDF
             </a>
+            <button
+              type="button"
+              class="flex items-center justify-center gap-2 w-full px-4 py-2 rounded-full border border-rule bg-white text-sm font-medium text-ink hover:border-quaternary hover:text-senary"
+              @click="copyLink"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                class="w-4 h-4"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"
+                />
+              </svg>
+              {{ linkCopied ? 'Link copied ✓' : 'Copy link to this article' }}
+            </button>
             <p
               v-if="publication.originalissue"
               class="text-sm text-ink-soft text-center"
@@ -341,8 +430,58 @@ const props = defineProps({
   publication: {
     type: Object,
     required: true
+  },
+  // a few other articles on the same group (set by the article page)
+  related: {
+    type: Array,
+    default: () => []
+  },
+  relatedTopic: {
+    type: String,
+    default: ''
   }
 })
+
+const plain = (h = '') => String(h).replace(/<[^>]+>/g, '').trim()
+const fullName = ({ first_name, last_name, suffix }) =>
+  [first_name, last_name].filter(Boolean).join(' ') + (suffix ? `, ${suffix}` : '')
+
+// Unique affiliations, numbered in order of first appearance
+const affiliations = computed(() => {
+  const out = []
+  for (const a of props.publication.authors || []) {
+    const aff = String(a.affiliation || '').trim()
+    if (aff && !out.includes(aff)) out.push(aff)
+  }
+  return out
+})
+const authorList = computed(() =>
+  (props.publication.authors || []).map((a) => {
+    const aff = String(a.affiliation || '').trim()
+    return { name: fullName(a), orcid: a.orcid || '', aff: aff ? affiliations.value.indexOf(aff) + 1 : 0 }
+  })
+)
+const fullAddresses = ref(false)
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+function longDate(d) {
+  const [y, m, day] = String(d).split('-').map(Number)
+  return y && m ? `${day ? `${day} ` : ''}${MONTHS[m - 1]} ${y}` : d
+}
+
+function shortAuthors(list = []) {
+  const last = list.map((a) => a.last_name).filter(Boolean)
+  return last.length > 2 ? `${last[0]} et al.` : last.join(' & ')
+}
+
+const linkCopied = ref(false)
+function copyLink() {
+  if (!import.meta.client) return
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    linkCopied.value = true
+    setTimeout(() => (linkCopied.value = false), 1500)
+  })
+}
 
 const router = useRouter()
 

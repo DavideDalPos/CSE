@@ -72,3 +72,9 @@ main {
 .im-text li + li {
   margin-top: 0.35rem;
 }
+
+/* The site is light-only: say so, so browsers in dark mode don't paint a dark page behind dark text */
+html {
+  color-scheme: light;
+  background: #fff;
+}

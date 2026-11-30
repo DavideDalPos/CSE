@@ -12,5 +12,6 @@ export const IM_LIST_FIELDS = [
   'download',
   'supplementary',
   'categories',
-  'authors'
+  'authors',
+  'keywords'
 ]
