@@ -327,6 +327,15 @@
               </svg>
               {{ linkCopied ? 'Link copied ✓' : 'Copy link to this article' }}
             </button>
+            <a
+              v-if="publication.zoobank"
+              :href="zoobankUrl(publication.zoobank)"
+              target="_blank"
+              rel="noopener"
+              class="flex items-center justify-center gap-2 w-full px-4 py-2 rounded-full border border-rule bg-white text-sm font-medium text-ink hover:border-quaternary hover:text-senary"
+              title="The nomenclatural record of this article in ZooBank"
+              >ZooBank record ↗</a
+            >
             <p
               v-if="publication.originalissue"
               class="text-sm text-ink-soft text-center"
@@ -361,7 +370,7 @@
             </p>
 
             <a
-              v-for="(supp, index) in publication.supplementary || []"
+              v-for="(supp, index) in supplements"
               :key="index"
               :href="suppUrl(supp)"
               target="_blank"
@@ -462,6 +471,12 @@ const authorList = computed(() =>
   })
 )
 const fullAddresses = ref(false)
+
+// Supplementary files with a real link only (empty placeholders in the markdown are skipped)
+const supplements = computed(() => {
+  const list = Array.isArray(props.publication.supplementary) ? props.publication.supplementary : []
+  return list.filter((x) => (typeof x === 'string' ? x.trim() : String(x?.url || '').trim()))
+})
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 function longDate(d) {

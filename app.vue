@@ -30,7 +30,9 @@ useHead({
     { name: 'twitter:card', content: 'summary_large_image' }
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' },
+    { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+    { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' },
+    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     { rel: 'alternate', type: 'application/rss+xml', title: 'Insecta Mundi — new articles', href: '/feed.xml' }
   ],
   htmlAttrs: {
