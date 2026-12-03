@@ -1,11 +1,11 @@
 ---
 title: 'New country records for spongillaflies (Neuroptera: Sisyridae)'
-date: ''
+date: '2026-12-04'
 doi: 'https://doi.org/10.64338/im.1227.7s0it'
 journal: Insecta Mundi
 issue: '1227'
-pagination: ''
-zoobank: ''
+pagination: '1-8'
+zoobank: 'urn:lsid:zoobank.org:pub:815AB256-7316-474F-BB65-99B13D8860AE'
 authors:
   - first_name: 'David E.'
     last_name: 'Bowles'
@@ -30,7 +30,7 @@ authors:
 
 
 
-download: ''
+download: 'https://drive.google.com/file/d/1rqDbc_9SHRPvdiBdQdSilSW8cMd5FBq-'
 
 revised: ''
 

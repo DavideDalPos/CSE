@@ -1,11 +1,11 @@
 ---
 title: 'Cybertaxonomy for tiger beetles (Coleoptera: Cicindelidae): Taxonomic research without voucher shipments'
-date: ''
+date: '2026-12-04'
 doi: 'https://doi.org/10.64338/im.1226.ckf85'
 journal: Insecta Mundi
 issue: '1226'
-pagination: ''
-zoobank: ''
+pagination: '1-8'
+zoobank: 'urn:lsid:zoobank.org:pub:A21283C2-A8AA-4412-B9A4-AB6E4CA698EE'
 authors:
   - first_name: 'Jürgen'
     last_name: 'Wiesner'
@@ -30,13 +30,13 @@ authors:
 
 
 
-download: ''
+download: 'https://drive.google.com/file/d/1cSdnaxgyi2PmqJ7Vy78cDp-HZjF4dKyv'
 
 revised: ''
 
 supplementary:
-  - label: ''
-    url: ''
+  - label: 'Appendix 1'
+    url: 'https://docs.google.com/spreadsheets/d/11NVpL5y8vwrpi5eu6MIF0Nf8xdvLolI7/edit?usp=sharing&ouid=114630757236215114652&rtpof=true&sd=true'
 
 keywords: 
   - Remote taxonomy

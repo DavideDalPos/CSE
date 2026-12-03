@@ -1,11 +1,11 @@
 ---
-title: 'Notable distributional records for the scabrous tiger beetle (<i>Cicindelidia scabrosa</i> [Schaupp]) and the moustached tiger beetle (<i>Ellipsoptera hirtilabris</i> [LeConte]) (Coleoptera: Carabidae)'
-date: ''
+title: 'Notable distributional records for the scabrous tiger beetle (<i>Cicindelidia scabrosa</i> [Schaupp]) and the moustached tiger beetle (<i>Ellipsoptera hirtilabris</i> [LeConte]) (Coleoptera: Cicindelidae)'
+date: '2026-12-04'
 doi: 'https://doi.org/10.64338/im.1223.imtf2'
 journal: Insecta Mundi
 issue: '1223'
-pagination: ''
-zoobank: ''
+pagination: '1-8'
+zoobank: 'urn:lsid:zoobank.org:pub:58FF76FF-CC0F-4E75-B49B-7A128306E020'
 authors:
   - first_name: 'Dirk J.'
     last_name: 'Stevenson'
@@ -40,7 +40,7 @@ authors:
 
 
 
-download: ''
+download: 'https://drive.google.com/file/d/1cSdnaxgyi2PmqJ7Vy78cDp-HZjF4dKyv'
 
 revised: ''
 

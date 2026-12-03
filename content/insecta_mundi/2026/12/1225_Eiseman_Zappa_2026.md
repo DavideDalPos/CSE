@@ -1,11 +1,11 @@
 ---
 title: 'A review of the North American Gracillariidae (Lepidoptera) feeding on <i>Tilia</i> L. (Malvaceae), with the description of a new species of <i>Phyllonorycter</i> Hübner'
-date: ''
+date: '2026-12-04'
 doi: 'https://doi.org/10.64338/im.1225.57zte'
 journal: Insecta Mundi
 issue: '1225'
-pagination: ''
-zoobank: ''
+pagination: '1-30'
+zoobank: 'urn:lsid:zoobank.org:pub:9DBE5379-AF02-4603-A55A-9CB68D39DBBB'
 authors:
   - first_name: 'Charles S.'
     last_name: 'Eiseman'
@@ -20,7 +20,7 @@ authors:
 
 
 
-download: ''
+download: 'https://drive.google.com/file/d/1VjNRBxlxfJ0buJrjkNu4FtdRt_RFjB4d'
 
 revised: ''
 
