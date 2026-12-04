@@ -45,8 +45,8 @@ download: 'https://drive.google.com/file/d/1cSdnaxgyi2PmqJ7Vy78cDp-HZjF4dKyv'
 revised: ''
 
 supplementary:
-  - label: ''
-    url: ''
+  - label: 'Appendix 1'
+    url: 'https://docs.google.com/spreadsheets/d/11NVpL5y8vwrpi5eu6MIF0Nf8xdvLolI7/edit?usp=sharing&ouid=114630757236215114652&rtpof=true&sd=true'
 
 keywords:
   - Tiger beetles
