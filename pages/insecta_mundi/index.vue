@@ -219,7 +219,7 @@ const filteredList = computed(() => {
       strip(item.title).toLowerCase().includes(q) ||
       String(item.issue || '').includes(q) ||
       item.categories?.some((cat) => cat.toLowerCase().includes(q)) ||
-      item.keywords?.some((k) => strip(String(k)).toLowerCase().includes(q)) ||
+      (Array.isArray(item.keywords) && item.keywords.some((k) => strip(String(k ?? '')).toLowerCase().includes(q))) ||
       item.authors?.some(({ first_name, last_name, suffix }) =>
         `${first_name} ${last_name} ${suffix || ''}`.toLowerCase().includes(q)
       )
