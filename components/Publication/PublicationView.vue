@@ -434,6 +434,7 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import PublicationCitationDowload from './PublicationCitationDowload.vue'
+import { realSupplements } from '~/helpers/supplements'
 
 const props = defineProps({
   publication: {
@@ -474,8 +475,7 @@ const fullAddresses = ref(false)
 
 // Supplementary files with a real link only (empty placeholders in the markdown are skipped)
 const supplements = computed(() => {
-  const list = Array.isArray(props.publication.supplementary) ? props.publication.supplementary : []
-  return list.filter((x) => (typeof x === 'string' ? x.trim() : String(x?.url || '').trim()))
+  return realSupplements(props.publication.supplementary)
 })
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

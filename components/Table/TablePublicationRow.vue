@@ -33,7 +33,7 @@
     </div>
 
     <div
-      v-if="publication.download || publication.supplementary?.length"
+      v-if="publication.download || supplements.length"
       class="mt-3 flex flex-wrap gap-2"
     >
       <a
@@ -60,7 +60,7 @@
         PDF
       </a>
       <a
-        v-for="(supp, index) in publication.supplementary || []"
+        v-for="(supp, index) in supplements"
         :key="index"
         :href="suppUrl(supp)"
         target="_blank"
@@ -73,14 +73,19 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { makeAuthorsLabel } from '~/helpers'
+import { realSupplements } from '~/helpers/supplements'
 
-defineProps({
+const props = defineProps({
   publication: {
     type: Object,
     required: true
   }
 })
+
+// only supplements with a link: empty placeholders in the markdown are skipped
+const supplements = computed(() => realSupplements(props.publication.supplementary))
 
 function suppUrl(supp) {
   return typeof supp === 'string' ? supp : supp.url
