@@ -1,5 +1,5 @@
 ---
-title: 'A surprising new fightless stag beetle (Coleoptera: Lucanidae: Lucaninae) genus and species from Peru'
+title: 'A surprising new flightless stag beetle (Coleoptera: Lucanidae: Lucaninae) genus and species from Peru'
 date: '2026-01-30'
 doi: 'https://doi.org/10.64338/im.1169.e90k9'
 journal: Insecta Mundi
