@@ -145,11 +145,11 @@
                 class="mt-1 w-full rounded-lg bg-white text-ink px-3 py-2"
               >
                 <option
-                  v-for="y in yearsDesc"
-                  :key="y"
-                  :value="`${y} Membership`"
+                  v-for="o in m.membershipOptions"
+                  :key="o.paypal"
+                  :value="o.paypal"
                 >
-                  {{ y }} membership — ${{ m.fee }}.00
+                  {{ o.label }} — ${{ m.fee }}.00
                 </option>
               </select>
             </label>
@@ -334,13 +334,7 @@ const benefits = [
   { icon: '✈', title: 'Travel grants', text: 'Only members can apply for Peck Fund grants to visit the FSCA.' }
 ]
 
-// Pre-select the year people are most likely paying for: the current year,
-// or next year from October on (renewal season), when PayPal offers it
-const yearsDesc = [...m.paypalYears].sort((a, b) => b - a)
-const now = new Date()
-const dueYear = now.getMonth() >= 9 ? now.getFullYear() + 1 : now.getFullYear()
-const preselect = m.paypalYears.includes(dueYear) ? dueYear : m.paypalYears.includes(now.getFullYear()) ? now.getFullYear() : yearsDesc[0]
-const year = ref(`${preselect} Membership`)
+const year = ref(m.membershipOptions[0].paypal)
 const newMember = ref('no')
 
 const lifetime = computed(() => [...m.lifetimeMembers].sort((a, b) => new Date(b.since) - new Date(a.since)))

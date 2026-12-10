@@ -11,7 +11,11 @@ export default {
   // in the PayPal button settings (paypal.com → Tools → PayPal buttons).
   // The current year is pre-selected automatically.
   paypalMembershipButton: '2NX8BAGBQES2W',
-  paypalYears: [2021, 2022, 2023, 2024, 2025, 2026, 2027],
+  // Membership options shown on the site. `label` is what visitors see; `paypal` must be
+  // the exact option name in the PayPal button. The 2027 option reuses the PayPal option
+  // "2026 Membership" (the one that works), as asked by the treasurer — so in PayPal
+  // these payments appear as "2026 Membership".
+  membershipOptions: [{ label: '2027 membership', paypal: '2026 Membership' }],
 
   // PayPal "Donate" button
   paypalDonateButton: 'TSHJD5JGVMV98',
