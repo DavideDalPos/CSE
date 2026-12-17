@@ -54,7 +54,7 @@ export default {
   // ---- Call for talks & posters ----------------------------------------------
   submissions: {
     opens: '', // YYYY-MM-DD, or '' to show it as soon as the date is set
-    deadline: '2026-12-15', // last day to submit (inclusive)
+    deadline: '2026-12-31', // last day to submit (inclusive)
     talkLength: 15, // minutes, questions included
     topics: [
       'Travel logs and publications',
