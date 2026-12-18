@@ -1,11 +1,11 @@
 ---
 title: 'Confirmation of establishment of <i>Cyrtogenius</i> Strohmeyer (Coleoptera: Curculionidae: Scolytinae: Dryocoetini) in North America, a lurking invader finally detected'
-date: ''
+date: '2026-12-18'
 doi: 'https://doi.org/10.64338/im.1228.ay0yg'
 journal: Insecta Mundi
 issue: '1228'
-pagination: ''
-zoobank: ''
+pagination: '1-12'
+zoobank: 'urn:lsid:zoobank.org:pub:24DAFCB6-4CE6-4815-A325-7B5A6EEB5D3F'
 authors:
   - first_name: 'Lawrence E.'
     last_name: 'Barringer'
@@ -18,7 +18,7 @@ authors:
     email: 'marc.f.digirolomo@usda.gov'
     orcid: ''
 
-download: ''
+download: 'https://drive.google.com/file/d/1mFXaW2EGQu69XIP38CuxnPp0oCUqh4v6/view?usp=sharing'
 
 revised: ''
 
