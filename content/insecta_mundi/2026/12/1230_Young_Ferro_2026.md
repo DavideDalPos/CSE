@@ -1,11 +1,11 @@
 ---
-title: 'Psocids (Non-parasitic Psocodea) of South Carolina, USA'
-date: ''
+title: 'Psocids (non-parasitic Psocodea) of South Carolina, USA'
+date: '2026-12-31'
 doi: 'https://doi.org/10.64338/im.1230.ojax2'
 journal: Insecta Mundi
 issue: '1230'
-pagination: ''
-zoobank: ''
+pagination: '1-55'
+zoobank: 'urn:lsid:zoobank.org:pub:6A4F8C72-73A8-4725-BBA8-D7124CA08231'
 authors:
   - first_name: 'Diane W.'
     last_name: 'Young'
@@ -18,7 +18,7 @@ authors:
     email: 'spongymesophyll@gmail.com'
     orcid: ''
 
-download: ''
+download: 'https://drive.google.com/file/d/1nFQQEuHBUcy8GJFMHcpMu5aL0SBWOxdh'
 
 revised: ''
 

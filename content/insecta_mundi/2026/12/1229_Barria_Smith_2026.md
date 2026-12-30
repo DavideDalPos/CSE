@@ -1,24 +1,24 @@
 ---
 title: 'A new species of <i>Phyllophaga</i> Harris, 1827 (Coleoptera: Scarabaeidae: Melolonthinae: Rhizotrogini) from southeastern Venezuela'
-date: ''
+date: '2026-12-31'
 doi: 'https://doi.org/10.64338/im.1229.an9q9'
 journal: Insecta Mundi
 issue: '1229'
-pagination: ''
-zoobank: ''
+pagination: '1-6'
+zoobank: 'urn:lsid:zoobank.org:pub:E5581871-4F1C-489B-8425-0FCB4B3FFFFC'
 authors:
   - first_name: 'Manuel D.'
     last_name: 'Barria'
     affiliation: 'Laboratorio de Artrópodos Venenosos, Museo de Invertebrados G. B. Fairchild de la Universidad de Panamá, Universidad de Panamá, Ciudad de Panamá, Panama'
     email: 'manuel.barriag@gmail.com'
-    orcid: '0000-0002-7045-0707'
+    orcid: 'https://orcid.org/0000-0002-7045-0707'
   - first_name: 'Andrew B.T.'
     last_name: 'Smith'
     affiliation: 'Canadian Museum of Nature, 1740 Chemin Pink, Gatineau, Quebec, Canada'
     email: 'asmith@nature.ca'
-    orcid: '0000-0002-8059-5133'
+    orcid: 'https://orcid.org/0000-0002-8059-5133'
 
-download: ''
+download: 'https://drive.google.com/file/d/1M3qm9onY_ozKdDOOQQy9yx9ujWPMa2yt'
 
 revised: ''
 
